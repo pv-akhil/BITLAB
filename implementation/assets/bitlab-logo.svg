@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="BITLAB Logo">
+  <rect x="2" y="2" width="36" height="36" rx="8" fill="#0D172A" stroke="#1E3050" stroke-width="1.5"/>
+  <!-- Logic trace lines -->
+  <path d="M8 14H15" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+  <path d="M8 26H15" stroke="#FB923C" stroke-width="2" stroke-linecap="round"/>
+  <!-- Stylized gate / chip core -->
+  <path d="M15 11H22C26.9706 11 31 15.0294 31 20C31 24.9706 26.9706 29 22 29H15V11Z" stroke="#E6EDF7" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="21" cy="20" r="2.5" fill="#22D3EE"/>
+  <path d="M31 20H35" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+</svg>

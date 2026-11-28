@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITLAB — Half Adder Simulator</title>
+    <link rel="icon" type="image/svg+xml" href="assets/bitlab-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Subtle Circuit Grid Backdrop -->
+    <div class="lab-backdrop" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand" aria-label="BITLAB Home">
+                <img src="assets/bitlab-logo.svg" alt="BITLAB Logo" class="brand-logo" width="34" height="34">
+                <div class="brand-text">
+                    <span class="brand-name">BITLAB</span>
+                    <span class="brand-tag">DIGITAL LOGIC LAB</span>
+                </div>
+            </a>
+
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#simulator" class="nav-link" data-section="simulator">Simulator</a>
+                <a href="#truth-table" class="nav-link" data-section="truth-table">Truth Table</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECTION 1: HOME -->
+        <section id="home" class="section hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="lab-pill">
+                        <span class="pill-dot" aria-hidden="true"></span>
+                        <span>COMBINATIONAL LOGIC MODULE // 01</span>
+                    </div>
+
+                    <h1 class="hero-title">Half Adder Simulator</h1>
+
+                    <p class="hero-description">
+                        Explore binary addition at the gate level. Toggle two single-bit binary inputs,
+                        compute the <strong>Sum</strong> and <strong>Carry</strong> outputs, and trace live
+                        signal flow through an <strong>XOR</strong> and <strong>AND</strong> logic circuit.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#simulator" id="start-simulation-btn" class="btn btn-primary">
+                            Start Simulation
+                            <span class="btn-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="#truth-table" class="btn btn-ghost">View Truth Table</a>
+                    </div>
+
+                    <dl class="hero-specs">
+                        <div class="spec-item">
+                            <dt>Inputs</dt>
+                            <dd>2 Bits (A, B)</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt>Outputs</dt>
+                            <dd>Sum, Carry</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt>Gates</dt>
+                            <dd>XOR + AND</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Minimalist Technical Schematic Preview -->
+                <div class="hero-schematic" aria-hidden="true">
+                    <div class="schematic-frame">
+                        <div class="schematic-header">
+                            <span class="mono-label">MODULE: HA_1BIT</span>
+                            <span class="mono-label accent-cyan">5V TTL LOGIC</span>
+                        </div>
+                        <div class="schematic-equations">
+                            <div class="eq-row">
+                                <span class="eq-name">SUM</span>
+                                <span class="eq-expr cyan-text">S = A ⊕ B</span>
+                            </div>
+                            <div class="eq-row">
+                                <span class="eq-name">CARRY</span>
+                                <span class="eq-expr orange-text">C = A · B</span>
+                            </div>
+                        </div>
+                        <div class="schematic-footer">
+                            <span>4 STATES</span>
+                            <span>00 · 01 · 10 · 11</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SIMULATOR -->
+        <section id="simulator" class="section simulator-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">01 / INTERACTIVE WORKBENCH</span>
+                    <h2>Half Adder Simulator</h2>
+                    <p>Set binary inputs A and B using the toggles below, then click <strong>Calculate</strong> to update the circuit outputs.</p>
+                </div>
+
+                <div class="workbench">
+                    <!-- Left Control Panel: Inputs & Actions -->
+                    <div class="workbench-controls">
+                        <div class="panel-header">
+                            <span class="panel-title">INPUT SIGNALS</span>
+                            <span class="panel-subtitle">Binary 0 / 1</span>
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-row">
+                                <div class="input-meta">
+                                    <span class="input-label">Input A</span>
+                                    <span class="input-desc">First binary digit</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    id="toggle-a"
+                                    class="bit-toggle"
+                                    aria-pressed="false"
+                                    aria-label="Toggle Input A"
+                                >
+                                    <span class="toggle-track">
+                                        <span class="toggle-thumb"></span>
+                                    </span>
+                                    <span id="value-a" class="toggle-bit">0</span>
+                                </button>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-meta">
+                                    <span class="input-label">Input B</span>
+                                    <span class="input-desc">Second binary digit</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    id="toggle-b"
+                                    class="bit-toggle"
+                                    aria-pressed="false"
+                                    aria-label="Toggle Input B"
+                                >
+                                    <span class="toggle-track">
+                                        <span class="toggle-thumb"></span>
+                                    </span>
+                                    <span id="value-b" class="toggle-bit">0</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="control-actions">
+                            <button type="button" id="calculate-btn" class="btn btn-primary">
+                                Calculate
+                            </button>
+                            <button type="button" id="reset-btn" class="btn btn-secondary">
+                                Reset
+                            </button>
+                        </div>
+
+                        <p id="status-message" class="status-message" role="status" aria-live="polite">
+                            Ready — current state: A = 0, B = 0 → Sum = 0, Carry = 0
+                        </p>
+
+                        <!-- Output Readouts -->
+                        <div class="panel-header outputs-header">
+                            <span class="panel-title">OUTPUT READOUTS</span>
+                            <span class="panel-subtitle">Evaluated on Calculate</span>
+                        </div>
+
+                        <div class="output-grid">
+                            <div id="sum-box" class="output-box output-sum">
+                                <div class="output-top">
+                                    <span class="output-name">SUM</span>
+                                    <span class="output-formula">A ⊕ B</span>
+                                </div>
+                                <div class="output-bottom">
+                                    <span id="sum-led" class="output-led" aria-hidden="true"></span>
+                                    <span id="sum-value" class="output-digit">0</span>
+                                </div>
+                            </div>
+
+                            <div id="carry-box" class="output-box output-carry">
+                                <div class="output-top">
+                                    <span class="output-name">CARRY</span>
+                                    <span class="output-formula">A · B</span>
+                                </div>
+                                <div class="output-bottom">
+                                    <span id="carry-led" class="output-led" aria-hidden="true"></span>
+                                    <span id="carry-value" class="output-digit">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Logic Circuit Diagram (SVG) -->
+                    <div class="workbench-diagram">
+                        <div class="panel-header">
+                            <span class="panel-title">LOGIC CIRCUIT DIAGRAM</span>
+                            <span class="diagram-legend">
+                                <span class="legend-item"><i class="dot dot-off"></i> 0 (LOW)</span>
+                                <span class="legend-item"><i class="dot dot-cyan"></i> 1 (HIGH / SUM)</span>
+                                <span class="legend-item"><i class="dot dot-orange"></i> 1 (CARRY)</span>
+                            </span>
+                        </div>
+
+                        <div class="svg-wrapper">
+                            <svg
+                                id="circuit-svg"
+                                viewBox="0 0 640 320"
+                                width="640"
+                                height="320"
+                                fill="none"
+                                role="img"
+                                aria-label="Half Adder logic circuit diagram showing inputs A and B connected to an XOR gate for Sum and an AND gate for Carry"
+                            >
+                                <!-- Subtle Circuit Board Guide Grid -->
+                                <pattern id="circuit-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <circle cx="1" cy="1" r="0.8" fill="#1C2E4A"/>
+                                </pattern>
+                                <rect x="1" y="1" width="638" height="318" rx="10" fill="url(#circuit-grid)" stroke="#1E3050" stroke-width="1.5"/>
+
+                                <!-- Input Node Badges -->
+                                <g class="svg-node">
+                                    <rect x="20" y="64" width="54" height="36" rx="6" fill="#0B1324" stroke="#283E62" stroke-width="1.5"/>
+                                    <text x="34" y="87" fill="#8FA3BF" font-family="Consolas, monospace" font-size="14" font-weight="700">A</text>
+                                    <text id="svg-bit-a" x="56" y="87" fill="#E6EDF7" font-family="Consolas, monospace" font-size="14" font-weight="700">0</text>
+                                </g>
+
+                                <g class="svg-node">
+                                    <rect x="20" y="208" width="54" height="36" rx="6" fill="#0B1324" stroke="#283E62" stroke-width="1.5"/>
+                                    <text x="34" y="231" fill="#8FA3BF" font-family="Consolas, monospace" font-size="14" font-weight="700">B</text>
+                                    <text id="svg-bit-b" x="56" y="231" fill="#E6EDF7" font-family="Consolas, monospace" font-size="14" font-weight="700">0</text>
+                                </g>
+
+                                <!-- Wire A: Main + Branch to XOR (y=94) + Branch to AND (y=202) -->
+                                <g id="wire-group-a" class="wire-group">
+                                    <path d="M74 82 H180 V94 H268" class="wire-path"/>
+                                    <path d="M180 82 V202 H278" class="wire-path"/>
+                                    <circle cx="180" cy="82" r="4.5" class="wire-junction"/>
+                                </g>
+
+                                <!-- Wire B: Main + Branch to XOR (y=126 with bridge hop over x=180) + Branch to AND (y=238) -->
+                                <g id="wire-group-b" class="wire-group">
+                                    <path d="M74 226 H144 V126 H174 A6 6 0 0 1 186 126 H268" class="wire-path"/>
+                                    <path d="M144 226 V238 H278" class="wire-path"/>
+                                    <circle cx="144" cy="226" r="4.5" class="wire-junction"/>
+                                </g>
+
+                                <!-- Output Wire: XOR -> Sum -->
+                                <path id="wire-sum" d="M378 110 H526" class="wire-path"/>
+
+                                <!-- Output Wire: AND -> Carry -->
+                                <path id="wire-carry" d="M358 220 H526" class="wire-path"/>
+
+                                <!-- XOR Gate (Standard IEEE Curve) -->
+                                <g id="gate-xor" class="logic-gate">
+                                    <path d="M262 74 Q278 110 262 146" class="gate-arc"/>
+                                    <path d="M274 74 H308 C340 74 364 90 378 110 C364 130 340 146 308 146 H274 Q290 110 274 74 Z" class="gate-body"/>
+                                    <text x="322" y="108" text-anchor="middle" fill="#E6EDF7" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">XOR</text>
+                                    <text x="322" y="124" text-anchor="middle" fill="#8FA3BF" font-family="Consolas, monospace" font-size="11">A ⊕ B</text>
+                                </g>
+
+                                <!-- AND Gate (Standard D-Shape) -->
+                                <g id="gate-and" class="logic-gate">
+                                    <path d="M278 184 H322 A36 36 0 0 1 322 256 H278 Z" class="gate-body"/>
+                                    <text x="316" y="218" text-anchor="middle" fill="#E6EDF7" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">AND</text>
+                                    <text x="316" y="234" text-anchor="middle" fill="#8FA3BF" font-family="Consolas, monospace" font-size="11">A · B</text>
+                                </g>
+
+                                <!-- Output Node Badges -->
+                                <g class="svg-node">
+                                    <rect id="svg-sum-box" x="526" y="88" width="94" height="44" rx="6" fill="#0B1324" stroke="#283E62" stroke-width="1.5"/>
+                                    <text x="538" y="106" fill="#8FA3BF" font-family="Consolas, monospace" font-size="11" font-weight="700">SUM</text>
+                                    <text id="svg-bit-sum" x="596" y="117" text-anchor="middle" fill="#E6EDF7" font-family="Consolas, monospace" font-size="18" font-weight="700">0</text>
+                                </g>
+
+                                <g class="svg-node">
+                                    <rect id="svg-carry-box" x="526" y="198" width="94" height="44" rx="6" fill="#0B1324" stroke="#283E62" stroke-width="1.5"/>
+                                    <text x="538" y="216" fill="#8FA3BF" font-family="Consolas, monospace" font-size="11" font-weight="700">CARRY</text>
+                                    <text id="svg-bit-carry" x="596" y="227" text-anchor="middle" fill="#E6EDF7" font-family="Consolas, monospace" font-size="18" font-weight="700">0</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: TRUTH TABLE -->
+        <section id="truth-table" class="section truth-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">02 / COMBINATIONAL REFERENCE</span>
+                    <h2>Truth Table</h2>
+                    <p>Generated dynamically from the four binary input states. The currently calculated combination is highlighted.</p>
+                </div>
+
+                <div class="truth-layout">
+                    <div class="table-container">
+                        <table class="truth-table" aria-label="Half Adder Truth Table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">A</th>
+                                    <th scope="col">B</th>
+                                    <th scope="col">Sum</th>
+                                    <th scope="col">Carry</th>
+                                </tr>
+                            </thead>
+                            <tbody id="truth-table-body">
+                                <!-- Rows populated by script.js using array + loop -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="gate-reference" aria-label="Gate Behavior Explanation">
+                        <div class="gate-note">
+                            <div class="gate-note-header">
+                                <span class="gate-tag cyan-tag">XOR GATE</span>
+                                <span class="gate-eq">Sum = A ⊕ B</span>
+                            </div>
+                            <p>
+                                Produces <strong>1</strong> when inputs A and B are different
+                                (<code>0, 1</code> or <code>1, 0</code>), and <strong>0</strong> when both inputs are identical.
+                            </p>
+                        </div>
+
+                        <div class="gate-note">
+                            <div class="gate-note-header">
+                                <span class="gate-tag orange-tag">AND GATE</span>
+                                <span class="gate-eq">Carry = A · B</span>
+                            </div>
+                            <p>
+                                Produces <strong>1</strong> only when both inputs A and B are <strong>1</strong>
+                                (<code>1 + 1 = 10₂</code>, generating a Carry bit).
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ABOUT -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">03 / PROJECT OVERVIEW</span>
+                    <h2>About BITLAB – Half Adder Simulator</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-block">
+                        <h3>Project Objective</h3>
+                        <p>
+                            To design and build a clear, interactive browser-based Half Adder simulator that
+                            bridges foundational digital logic theory with structured programming and clean UI design.
+                        </p>
+                    </div>
+
+                    <div class="about-block">
+                        <h3>Digital Fundamentals Concepts</h3>
+                        <ul class="clean-list">
+                            <li>Single-bit binary addition (<code>0 + 0</code> through <code>1 + 1</code>)</li>
+                            <li>Combinational logic using <strong>XOR</strong> (Sum) and <strong>AND</strong> (Carry) gates</li>
+                            <li>Boolean expressions: <code>Sum = A ⊕ B</code> and <code>Carry = A · B</code></li>
+                            <li>Complete 4-row Truth Table verification</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-block">
+                        <h3>Technologies Used</h3>
+                        <ul class="clean-list">
+                            <li><strong>HTML5</strong> — Semantic single-page structure</li>
+                            <li><strong>CSS3</strong> — Laboratory dark theme, layout, transitions</li>
+                            <li><strong>Vanilla JavaScript</strong> — Bitwise logic, array loops, input validation</li>
+                            <li><strong>SVG</strong> — Technically accurate live logic circuit diagram</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>BITLAB — Half Adder Simulator</span>
+            <span>Digital Fundamentals · Data Structures · Software Engineering</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
